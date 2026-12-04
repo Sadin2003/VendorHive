@@ -1,0 +1,23 @@
+username : redowank98_db_user
+password : pV5EjuDtF0z24dNH
+mongodb+srv://redowank98_db_user:pV5EjuDtF0z24dNH@vendorhive.uggzhmf.mongodb.net/?appName=VendorHive
+
+admin@vendorhive.app / admin1234
+
+
+
+mongodb+srv://sadincse_db_user:<Sabinam76>@demo-vendorhive.l1kyqbs.mongodb.net/?appName=Demo-VendorHive
+
+
+Two terminals, both from C:\Users\User\Desktop\Demo_Project\demo-project:
+1. Backend (already deps-installed, .env has the Atlas connection):
+- First run (database wipe + seed): cd server; npm run seed → creates admin / merchants / deals / customers.
+- Then start: cd server; npm run dev → serves http://localhost:5000 (nodemon auto-restarts). Health check: http://localhost:5000/api/health.
+2. Frontend:
+- From the project root: npm run dev → opens http://localhost:5173. Vite's proxy (vite.config.js) forwards /api and /uploads to :5000, so the app talks to the backend with no config.
+Seed logins (printed by the seed script):
+- Admin: admin@vendorhive.app / admin1234
+- Customer: aisha@example.com / password123
+- Merchant: maya@beanandleaf.co / password123
+Optional backend testing script after the server is up: cd server; node verify-admin.mjs (expects seeded data, exercises the admin API suite).
+Notes: the frontend pages are static design mocks (they don't call the API yet), so the UI won't show live DB data — the API is fully functional and testable via curl/Postman or verify-admin.mjs.
